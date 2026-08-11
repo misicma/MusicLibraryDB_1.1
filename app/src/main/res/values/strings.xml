@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">MusicLibraryDB 1.1</string>
+    <string name="sign_in">Sign In</string>
+    <string name="signing_on_to_the_system">Signing on to the system</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+</resources>
