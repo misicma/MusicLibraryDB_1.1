@@ -1,5 +1,6 @@
 package com.example.musiclibrarydb11;
 
+import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -80,23 +81,34 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     // Dodavanje novog zanra
-    public void AddGenre(String naziv) {
-
+    public void addGenre(String naziv) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        // funkcije su iste kao kod login-a
+        values.put("naziv", naziv);
+        db.insert("Genres", null, values);
     }
 
     // Prikaz svih zanrova
     public Cursor getAllGenres() {
-
+        SQLiteDatabase db = this.getReadableDatabase();
+        // rawQuery metoda uvijek trazi dva argumenta
+        // nas upit nema dodatne parametre, nema ?
+        return db.rawQuery("SELECT * FROM Genres", null); // daj mi sve redove iz Cursor-a
     }
 
     // Pretraga zanrova po nazivu ili dijelu naziva
     public Cursor searchGenres(String query) {
-
+        SQLiteDatabase db = this.getReadableDatabase();
+        // iz uputstva zadatka, pretraga po sadrzaju iz unesenog teksta
+        return db.rawQuery("SELECT * FROM Genres WHERE naziv LIKE ?", new String[]{"%" + query + "%"});
     }
 
     // Brisanje zanra po id-u
     public void deleteGenre(int id) {
-
+        // da mozemo modifikovati
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete("Genres", "id = ?", new String[]{String.valueOf(id)});
     }
 
 }
