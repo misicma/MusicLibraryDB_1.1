@@ -1,6 +1,7 @@
 package com.example.musiclibrarydb11;
 
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 public class DatabaseHelper extends SQLiteOpenHelper {
@@ -77,4 +78,25 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS PlaylistSongs");
         onCreate(db);
     }
+
+    // Dodavanje novog zanra
+    public void AddGenre(String naziv) {
+
+    }
+
+    // Prikaz svih zanrova
+    public Cursor getAllGenres() {
+
+    }
+
+    // Pretraga zanrova po nazivu ili dijelu naziva
+    public Cursor searchGenres(String query) {
+
+    }
+
+    // Brisanje zanra po id-u
+    public void deleteGenre(int id) {
+
+    }
+
 }
