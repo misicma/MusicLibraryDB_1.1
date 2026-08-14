@@ -59,7 +59,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         // Pjesme iz plejlisti
         String createPlaylistSongsTable = "CREATE TABLE PlaylistSongs (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "playlist_id TEXT, " +
+                "playlist_id INTEGER, " +
                 "song_id INTEGER)";
         db.execSQL(createPlaylistSongsTable);
 

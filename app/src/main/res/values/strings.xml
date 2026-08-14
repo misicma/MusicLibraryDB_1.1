@@ -4,4 +4,9 @@
     <string name="signing_on_to_the_system">Signing on to the system</string>
     <string name="username">Username</string>
     <string name="password">Password</string>
+    <string name="genres">GENRES</string>
+    <string name="genre">Genre</string>
+    <string name="insert_genre">Insert genre</string>
+    <string name="search_genre">Search for genre</string>
+    <string name="filter_genre">Filter Genre</string>
 </resources>
