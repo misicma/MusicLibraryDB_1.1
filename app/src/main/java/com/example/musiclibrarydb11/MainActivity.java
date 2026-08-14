@@ -1,6 +1,7 @@
 package com.example.musiclibrarydb11;
 
 import android.content.ContentValues;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 
