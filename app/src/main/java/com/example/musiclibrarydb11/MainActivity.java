@@ -1,5 +1,7 @@
 package com.example.musiclibrarydb11;
 
+import android.content.ContentValues;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 
 import android.view.View;
@@ -15,33 +17,59 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    private EditText etEmail, etPassword;
-    private Button btnLogin;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        EdgeToEdge.enable(this); //ispod statusne trake
         setContentView(R.layout.activity_main);
 
-        // Bind XML views to Java variables
-        etEmail = findViewById(R.id.etUsername);
-        etPassword = findViewById(R.id.etPassword);
-        btnLogin = findViewById(findViewById(R.id.btnLogin).getId());
+        EditText etUsername = findViewById(R.id.etUsername);
+        EditText etPassword = findViewById(R.id.etPassword);
+        Button btnLogin = findViewById(R.id.btnLogin);
+
+        DatabaseHelper dbHelper = new DatabaseHelper(this); //konekcija ka bazi
 
         // Set click listener
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String email = etEmail.getText().toString().trim();
+                // logika
+                String username = etUsername.getText().toString().trim();
                 String password = etPassword.getText().toString().trim();
 
-                // Simple validation check
-                if (email.equals("admin@mail.com") && password.equals("12345")) {
-                    Toast.makeText(MainActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
+                SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+                Cursor cursor = db.rawQuery(
+                        "SELECT * FROM Users WHERE username = ?",
+                        new String[]{username}
+                );
+
+                if (cursor.moveToFirst()) {
+                    // Korisnik POSTOJI u bazi
+                    String passwordFromDb = cursor.getString(cursor.getColumnIndexOrThrow("password"));
+                    // cursor.getColumnIndexOrThrow - pozicija kolone koja se zove password
+
+
+                    if (passwordFromDb.equals(password)) {
+                        Toast.makeText(MainActivity.this, "Uspešna prijava!", Toast.LENGTH_SHORT).show();
+                        // ovde ćemo kasnije dodati prelazak na sledeći ekran
+                    } else {
+                        Toast.makeText(MainActivity.this, "Pogrešna šifra!", Toast.LENGTH_SHORT).show();
+                    }
+
                 } else {
-                    Toast.makeText(MainActivity.this, "Invalid Credentials", Toast.LENGTH_SHORT).show();
+                    // Korisnik NE POSTOJI - pravimo novog
+                    ContentValues values = new ContentValues();
+                    values.put("username", username);
+                    values.put("password", password);
+
+                    SQLiteDatabase dbWrite = dbHelper.getWritableDatabase();
+                    dbWrite.insert("Users", null, values);
+
+                    Toast.makeText(MainActivity.this, "Novi korisnik napravljen, uspešna prijava!", Toast.LENGTH_SHORT).show();
                 }
+
+                cursor.close(); // Oslobadjanje memorije
             }
         });
 
