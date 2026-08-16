@@ -53,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
 
                     if (passwordFromDb.equals(password)) {
                         Toast.makeText(MainActivity.this, "Uspešna prijava!", Toast.LENGTH_SHORT).show();
-                        startActivity(new Intent(MainActivity.this, GenresActivity.class));
+                        startActivity(new Intent(MainActivity.this, ArtistsActivity.class));
                         // ovde ćemo kasnije dodati prelazak na sledeći ekran
                     } else {
                         Toast.makeText(MainActivity.this, "Pogrešna šifra!", Toast.LENGTH_SHORT).show();
