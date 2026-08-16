@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+import android.content.Intent;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -50,9 +51,9 @@ public class MainActivity extends AppCompatActivity {
                     String passwordFromDb = cursor.getString(cursor.getColumnIndexOrThrow("password"));
                     // cursor.getColumnIndexOrThrow - pozicija kolone koja se zove password
 
-
                     if (passwordFromDb.equals(password)) {
                         Toast.makeText(MainActivity.this, "Uspešna prijava!", Toast.LENGTH_SHORT).show();
+                        startActivity(new Intent(MainActivity.this, GenresActivity.class));
                         // ovde ćemo kasnije dodati prelazak na sledeći ekran
                     } else {
                         Toast.makeText(MainActivity.this, "Pogrešna šifra!", Toast.LENGTH_SHORT).show();
@@ -67,7 +68,8 @@ public class MainActivity extends AppCompatActivity {
                     SQLiteDatabase dbWrite = dbHelper.getWritableDatabase();
                     dbWrite.insert("Users", null, values);
 
-                    Toast.makeText(MainActivity.this, "Novi korisnik napravljen, uspešna prijava!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "Novi korisnik napravljen, uspjzešna prijava!", Toast.LENGTH_SHORT).show();
+                    startActivity(new Intent(MainActivity.this, GenresActivity.class));
                 }
 
                 cursor.close(); // Oslobadjanje memorije

@@ -94,14 +94,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         // rawQuery metoda uvijek trazi dva argumenta
         // nas upit nema dodatne parametre, nema ?
-        return db.rawQuery("SELECT * FROM Genres", null); // daj mi sve redove iz Cursor-a
+        return db.rawQuery("SELECT id AS _id, naziv FROM Genres", null); // daj mi sve redove iz Cursor-a
     }
 
     // Pretraga zanrova po nazivu ili dijelu naziva
     public Cursor searchGenres(String query) {
         SQLiteDatabase db = this.getReadableDatabase();
         // iz uputstva zadatka, pretraga po sadrzaju iz unesenog teksta
-        return db.rawQuery("SELECT * FROM Genres WHERE naziv LIKE ?", new String[]{"%" + query + "%"});
+        return db.rawQuery("SELECT id AS _id, naziv FROM Genres WHERE naziv LIKE ?", new String[]{"%" + query + "%"});
     }
 
     // Brisanje zanra po id-u
