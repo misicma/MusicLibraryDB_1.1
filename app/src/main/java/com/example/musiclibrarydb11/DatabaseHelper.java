@@ -111,4 +111,36 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.delete("Genres", "id = ?", new String[]{String.valueOf(id)});
     }
 
+    // Dodavanje izvodjaca
+    public void addArtist(String naziv, int genreId) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("naziv", naziv);
+        values.put("genre_id", genreId);
+        db.insert("Artists", null, values);
+    }
+
+    // Brisanje izvodjaca po id-u
+    public void deleteArtist(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete("Artists", "id = ?", new String[]{String.valueOf(id)});
+    }
+
+    // Prikaz svih izvodjaca (sa nazivom zanra spojenim iz Genres tabele)
+    public Cursor getAllArtists() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery(
+                "SELECT Artists.id AS _id, Artists.naziv, Genres.naziv AS genre_naziv " +
+                        "FROM Artists LEFT JOIN Genres ON Artists.genre_id = Genres.id", null);
+    }
+
+    // Pretraga izvodjaca po nazivu
+    public Cursor searchArtists(String query) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery(
+                "SELECT Artists.id AS _id, Artists.naziv, Genres.naziv AS genre_naziv " +
+                        "FROM Artists LEFT JOIN Genres ON Artists.genre_id = Genres.id " +
+                        "WHERE Artists.naziv LIKE ?", new String[]{"%" + query + "%"});
+    }
+
 }
