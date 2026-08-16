@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.SimpleCursorAdapter;
 import android.widget.Toast;
+import android.content.Intent;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -31,6 +32,7 @@ public class GenresActivity extends AppCompatActivity {
         btnAddGenre = findViewById(R.id.btnAddGenre);
         btnSearch = findViewById(R.id.btnSearch);
         listView = findViewById(R.id.genres_view);
+        Button btnGoToArtists = findViewById(R.id.btnGoToArtists);
 
         // Konekcija ka bazi
         dbHelper = new DatabaseHelper(this);
@@ -73,6 +75,13 @@ public class GenresActivity extends AppCompatActivity {
                 loadGenres(null);
                 Toast.makeText(GenresActivity.this, "Genre deleted!", Toast.LENGTH_SHORT).show();
                 return true;
+            }
+        });
+
+        btnGoToArtists.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(GenresActivity.this, ArtistsActivity.class));
             }
         });
     }

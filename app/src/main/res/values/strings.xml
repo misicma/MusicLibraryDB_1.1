@@ -9,4 +9,5 @@
     <string name="insert_genre">Insert genre</string>
     <string name="search_genre">Search for genre</string>
     <string name="filter_genre">Filter Genre</string>
+    <string name="go_to_artists">Go to Artists</string>
 </resources>
